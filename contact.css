@@ -1,0 +1,31 @@
+#menu{max-height:65svh;overflow:auto}
+#menu [aria-current]{color:#1939ee}
+.launch{position:relative;overflow:hidden;display:flex;align-items:center;padding:16svh 5vw 9svh;min-height:88svh;background:radial-gradient(ellipse at 77% 30%,#4460ff 0%,transparent 52%),#1536ed;color:white;border-radius:0 0 3vw 3vw}
+.salute{position:relative;pointer-events:none;z-index:1}
+.salute h1,:lang(zh) .salute h1{font-size:12vw;font-weight:410;line-height:1.16;letter-spacing:var(--heading-spacing);margin-left:-.053em}
+:lang(zh) .salute h1{font-weight:450;letter-spacing:var(--heading-spacing)}
+.salute p{width:min(38vw,24em);margin:2vw 0 3.5vw;font-size:clamp(17px,1.6vw,36px);line-height:1.55;letter-spacing:var(--text-spacing)}
+.air{position:absolute;right:1vw;top:54%;translate:0 -50%;width:min(49vw,89svh);overflow:visible;pointer-events:auto;touch-action:pan-y pinch-zoom}
+.glider{filter:drop-shadow(0 26px 21px #07188855)}
+.trail{stroke:#ffffffa0;stroke-width:2;stroke-dasharray:8 10;animation:trace 2s linear infinite}
+@keyframes trace{to{stroke-dashoffset:-72}}
+.still .trail,body:has(dialog[open]) .trail{animation-play-state:paused}
+@media(max-width:800px){
+ nav button{height:44px;min-width:44px}
+ .launch{padding:max(94px,12svh,calc(env(safe-area-inset-top) + 68px)) 5vw 3svh;min-height:88svh;flex-direction:column;align-items:start;border-radius:0 0 6vw 6vw}
+ .salute h1,:lang(zh) .salute h1{font-size:min(19vw,14svh)}
+ .salute p{width:100%;font-size:17px;max-width:28em;margin:20px 0 24px}
+ .air{position:relative;order:1;translate:none;right:auto;top:auto;align-self:flex-end;width:min(87vw,49svh);margin-block:auto;flex:none}
+}
+
+@media(max-width:365px){
+ nav button{padding-inline:7px}
+ .salute p{font-size:16px;margin:14px 0 18px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .launch{flex-direction:row;align-items:center;min-height:100svh;padding:68px 5vw 22px max(5vw,env(safe-area-inset-left))}
+ .salute h1,:lang(zh) .salute h1{font-size:10vw}
+ .salute p{width:43vw;font-size:15px;line-height:1.4;margin:12px 0 16px}
+ .air{position:absolute;right:2vw;top:55%;translate:0 -50%;width:min(44vw,78svh);margin:0}
+}
+body>.brand:not(.on-blue){mix-blend-mode:normal;color:#101119}

@@ -1,0 +1,42 @@
+.guide{padding:9vw 5vw;translate:0 var(--drift,0px);border-top:1px solid #c4c5d1}
+.guide details{border-top:1px solid #b6b7c4}
+.guide details:last-child{border-bottom:1px solid #b6b7c4}
+.guide summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;gap:1em;padding:.78em 0;list-style:none;font-size:clamp(25px,3.6vw,84px);line-height:1.12;letter-spacing:var(--heading-spacing)}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:after{content:'+';font-weight:360;font-size:1.12em;transition:transform .3s}
+.guide details[open] summary:after{transform:rotate(45deg)}
+.guide summary:hover,.guide details[open] summary,.scope-copy a,.scope-copy button,.more{color:#172fe6}
+.scope-copy{display:grid;grid-template-columns:1fr 1fr;gap:9vw;padding:0 0 3vw}
+.scope-copy p,.phases p,.guide details>p{font-size:clamp(17px,1.48vw,34px);line-height:1.52;letter-spacing:var(--text-spacing);text-wrap:pretty}
+.scope-copy h3{margin:0 0 .7em;text-transform:uppercase;font-size:clamp(13px,1vw,24px);font-weight:550}
+.scope-copy a,.scope-copy button,.more{display:inline-block;background:none;text-transform:none;font-size:clamp(16px,1.35vw,30px);font-weight:520;margin-top:1em;height:auto;padding:0;line-height:1.5;text-decoration:underline;text-underline-offset:.23em}
+#process{background:#101119;color:white;border:0}
+.phases{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;counter-reset:phase}
+.phases li{border-top:1px solid #ffffff50;display:flex;flex-direction:column;counter-increment:phase}
+.phases li:before{content:'0' counter(phase);font-size:clamp(15px,1.32vw,28px);margin:1.3em 0 3.5em;color:#99abff}
+.phases h3{font-size:clamp(26px,2.75vw,68px);font-weight:450;letter-spacing:var(--heading-spacing);margin:0 0 .65em}
+.phases p{color:#c5c7d6;margin-bottom:1.5em}
+.phases p:last-child{margin:auto 0 0;padding-top:1em;border-top:1px solid #ffffff30;color:white;font-size:clamp(15px,1.17vw,26px)}
+#faq summary{font-size:clamp(21px,2.6vw,60px)}
+.guide details>p{max-width:57ch;padding-bottom:2em}
+#faq{padding-bottom:4vw}
+:lang(zh) .guide :is(summary,p,h3){letter-spacing:0;line-height:1.55}
+#ai .context{margin:2em auto 0;border:1px solid #ffffff42}
+#prototype .context{margin-top:12px;padding:0 1.4em;min-height:42px}
+button.project .summary{font-weight:410}
+.more{margin:0 0 1.5em}
+dialog{overscroll-behavior:contain;max-height:90svh}
+@media(max-width:800px){
+  .guide{padding:95px 5vw 60px}
+  .scope-copy,.phases{grid-template-columns:1fr;gap:24px}
+  .scope-copy{padding-bottom:34px}
+  .phases li:before{margin:1.2em 0}
+  .phases p:last-child{border-top:none;padding:0 0 8px}
+  #ai .context{margin:18px 0 0;padding-inline:20px}
+  #faq summary{padding:1.1em 0}
+  dialog{padding:22px}
+}
+.task-label{display:flex;align-items:center;gap:1.2em;margin-bottom:1.65em;font-size:clamp(13px,1.04vw,24px);color:#c4c7d3}
+#task{color:white;background:#1e1f2a;font:inherit;padding:.68em .85em;border:1px solid #45485c;border-radius:2em;max-width:76%}
+#ai .assistant h3{font-size:clamp(26px,3.1vw,72px)}
+@media(max-width:800px){#ai .assistant h3{font-size:clamp(26px,7vw,44px)}}

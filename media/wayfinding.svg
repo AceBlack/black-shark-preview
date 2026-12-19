@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 570">
+ <rect width="800" height="570" fill="#121831"/>
+ <g fill="#293356" stroke="#586487" stroke-width="2">
+  <path d="M-2 90h164v135H-2M181 90h120v135H181zM-2 306h303v130H-2M-2 454h303v120H-2"/>
+  <path d="M499 90h303v135H499zM499 306h161v130H499zM678 306h124v130H678zM499 454h303v120H499z"/>
+  <rect x="320" y="90" width="160" height="99" rx="9" fill="#274eff"/>
+  <rect x="320" y="456" width="160" height="88" rx="9"/>
+ </g>
+ <path stroke="#befb59" stroke-width="8" d="M400 456V190"/><g fill="#befb59"><circle cx="400" cy="456" r="13"/><path d="M380 220l20-36 20 36z"/></g>
+ <circle cx="497" cy="347" r="11" fill="#fafaff"/>
+ <g fill="white" font-family="Arial,sans-serif" font-size="24" text-anchor="middle"><text x="400" y="148">BOOKS</text><text x="400" y="515">LIFT A</text><text x="570" y="355">KIOSK</text><text x="67" y="169" font-size="49">2F</text></g>
+</svg>

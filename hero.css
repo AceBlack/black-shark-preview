@@ -1,0 +1,115 @@
+@font-face{font-family:Geist;src:url(vendor/geist.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url(vendor/noto-sans-sc.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+3000-303F,U+3400-9FFF,U+FF01-FF60}
+/* Geist carries Latin and numeric runs in both languages. */
+:root{
+ --site-font:Geist,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+ --heading-spacing:-.038em;
+ --label-spacing:-.018em;
+ --text-spacing:0em;
+ --number-spacing:.012em
+}
+:root:lang(zh){
+ --site-font:Geist,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+ --heading-spacing:-.012em;
+ --label-spacing:.005em;
+ --text-spacing:.014em
+}
+:is(time,output,dd,.tally,.crew-count,.chart strong,.status,.wait-summary,.lane-title,.running-time,.digits,.ticket,.end-legal [data-icp]){
+ font-variant-numeric:lining-nums tabular-nums;
+ letter-spacing:var(--number-spacing)
+}
+button,input,select,textarea{letter-spacing:inherit}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#f0f0fa;color:#09090d;font-family:var(--site-font);font-kerning:normal;letter-spacing:var(--text-spacing)}
+body,h1,h2,p{margin:0}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;border:0;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #3557ff;outline-offset:3px}
+#home{height:100vh;height:100svh;min-height:450px;padding:0 5vw;display:flex;flex-direction:column}
+header{display:grid;grid-template-columns:25.7% 47% auto;align-items:start;padding:clamp(25px,6.1svh,5vw) 0 4svh;min-height:24%}
+.brand{font-size:2.38vw;letter-spacing:-.057em;font-weight:820;white-space:nowrap}
+h1{font-size:min(2.61vw,5.2svh);font-weight:460;line-height:1.045;letter-spacing:var(--heading-spacing)}
+:lang(zh) h1{font-size:2.4vw;line-height:1.25;max-width:16em}
+nav,.rail,button{display:flex;align-items:center}
+nav{justify-content:end;gap:1.05vw;padding-top:.23vw}
+button{justify-content:center;gap:.75em;background:#e3e4ef;text-transform:uppercase;font-size:clamp(11px,1vw,19px);font-weight:620;height:clamp(38px,3.57vw,68px);padding:0 1.57vw;border-radius:50px;transition:color .22s,background .22s,transform .22s}
+.talk{background:#1e1e26;color:white}
+button:hover{background:#1024ed;color:white;transform:translateY(-2px)}
+i{width:.38em;height:.38em;border-radius:50%;background:currentColor;box-shadow:.49em 0;margin-right:.49em}
+#motion,#close{aspect-ratio:1;padding:0}
+svg{width:43%;fill:none;stroke:currentColor;stroke-width:2}
+#motion.paused path{d:path("M7 5L18 12L7 19Z");fill:currentColor}
+#stage{position:relative;flex:1;overflow:hidden;border-radius:1.55vw;background:#15161d;touch-action:pan-y pinch-zoom}
+#stage.fallback{background:url(media/hero-still.jpg) 50% 78.5% / 110.9% 144.2% no-repeat}
+canvas{width:100%;height:100%;display:block}
+.rail{height:max(6.65%,38px);justify-content:space-between;text-transform:uppercase;font-size:clamp(10px,.96vw,17px);letter-spacing:var(--text-spacing);font-weight:560}
+.rail span{position:absolute;left:50%;transform:translateX(-50%)}
+.rail:hover{color:blue}
+b{position:relative;width:1.1vw;height:1.1vw;min-width:12px;min-height:12px;transition:transform .45s}
+b:before,b:after{content:"";background:currentColor;width:100%;height:1.6px;position:absolute;top:50%}
+b:after{transform:rotate(90deg)}
+.rail:hover b{transform:rotate(90deg)}
+dialog{width:min(92vw,500px);padding:32px;border:0;border-radius:24px;background:#f0f0fa}
+dialog::backdrop{background:#05061c80;backdrop-filter:blur(6px)}
+dialog h2{margin:0 0 28px;font-weight:500;font-size:32px;letter-spacing:var(--heading-spacing)}
+#close{float:right;font-size:23px}
+#menu>*{display:block;font-size:22px;font-weight:450;background:none;text-transform:none;padding:12px 0;border-top:1px solid #ccc;border-radius:0;width:100%;text-align:left;height:auto}
+#menu>*:hover{color:blue}
+textarea{display:block;margin:12px 0;padding:12px;width:100%;border:0;font:inherit;border-radius:12px}
+dialog p{font-size:14px;margin-bottom:20px}
+@media(max-width:1000px){
+header{grid-template-columns:23% 44% auto}
+nav{gap:6px}
+button{padding:0 12px}
+}
+@media(max-width:800px),(max-aspect-ratio:4/5){
+header{grid-template-columns:1fr auto;padding:24px 0 30px;gap:34px}
+.brand{font-size:clamp(17px,4.6vw,32px);align-self:center}
+h1,:lang(zh) h1{grid-column:1/-1;grid-row:2;font-size:min(6.8vw,4.5svh);line-height:1.09}
+#stage{border-radius:18px}
+#stage.fallback{background-size:auto 145%}
+.rail b:nth-child(2),.rail b:nth-last-child(2){visibility:hidden}
+}
+@media(max-width:520px){
+button{font-size:10px;height:34px;padding:0 10px;gap:5px}
+nav{gap:4px}
+nav i{display:none}
+}
+@media(max-width:365px){nav .talk{display:none}}
+@media(max-height:520px) and (orientation:landscape){
+#home{min-height:320px}
+header{display:flex;justify-content:space-between;gap:0;padding:12px 0;align-items:start}
+.brand{font-size:2.4vw;align-self:start}
+h1,:lang(zh) h1{font-size:2.3vw}
+nav .talk{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+[hidden]{display:none!important}
+@media(min-width:1001px) and (min-height:521px){
+  .brand,nav{position:fixed;z-index:2;top:clamp(25px,6.1svh,5vw)}
+  .brand{left:5vw;color:#fff;mix-blend-mode:difference}
+  nav{right:5vw}
+  h1{grid-column:2}
+  nav .talk{box-shadow:0 0 0 1px #ffffff42}
+}
+#loading{position:fixed;inset:0;z-index:5;background:black;color:white;display:grid;place-items:center}
+.meter{width:clamp(108px,16.67vw,320px);aspect-ratio:5;background:#313131}
+.meter div{width:100%;height:100%;background:white;transform:scaleX(0);transform-origin:left}
+.digits{display:flex;position:absolute;left:0;bottom:0;overflow:hidden;height:.76em;font-size:max(74px,9vw);font-weight:395;line-height:1;letter-spacing:var(--number-spacing);font-variant-numeric:tabular-nums}
+.digits span{white-space:pre;position:relative;top:-.13em}
+.fold .meter{background:none}
+.fold .meter div{background:none;display:flex}
+.fold .meter div:before,.fold .meter div:after{content:"";background:white;flex:1;animation:slash .35s cubic-bezier(.7,0,.21,1) both}
+.fold .meter div:after{animation-name:slash2}
+@keyframes slash{to{transform:translate(13%,-22%) rotate(-58deg)}}
+@keyframes slash2{to{transform:translate(-13%,22%) rotate(-58deg)}}
+.entering #loading{animation:open-stage .61s cubic-bezier(.75,0,.16,1) forwards}
+@keyframes open-stage{
+ from{clip-path:polygon(evenodd,0 0,50% 0,50% 50%,50% 50%,50% 50%,50% 50%,50% 50%,50% 0,100% 0,100% 100%,0 100%)}
+ to{clip-path:polygon(evenodd,0 0,50% 0,50% -75%,175% 50%,50% 175%,-75% 50%,50% -75%,50% 0,100% 0,100% 100%,0 100%)}
+}
+.entering h1,.entering nav,.entering .rail{animation:lift .52s .35s cubic-bezier(.2,.75,.2,1) both}
+.entering nav{animation-delay:.29s}
+@keyframes lift{from{clip-path:inset(0 0 100%);transform:translateY(18px)}to{clip-path:inset(-10%);transform:none}}
+#stage:not(.fallback){cursor:pointer}
+#stage:focus-visible{outline:3px solid #3557ff;outline-offset:4px}

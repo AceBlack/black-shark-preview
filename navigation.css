@@ -1,0 +1,233 @@
+/* The home header is in the document flow on small screens. */
+:root{
+  --nav-y:max(env(safe-area-inset-top),clamp(18px,min(5.8svh,4vw),60px));
+  --nav-size:clamp(42px,3.57vw,68px);
+  --accent-blue:#193aff;
+  --ease-out:cubic-bezier(.2,.75,.2,1)
+}
+body>nav,body>.brand{position:fixed;top:var(--nav-y);z-index:3}
+body>nav{right:max(5vw,env(safe-area-inset-right))}
+body>.brand{left:max(5vw,env(safe-area-inset-left));mix-blend-mode:difference;color:white}
+body .brand{
+  width:fit-content;white-space:nowrap;align-self:start;line-height:var(--nav-size);
+  font-size:clamp(17px,2vw,46px);letter-spacing:-.052em;font-weight:740
+}
+/* A fixed flex nav can span the logo on WebKit. Only its controls take taps. */
+body nav{pointer-events:none;width:max-content;justify-self:end;gap:clamp(5px,.55vw,14px);padding-top:0}
+@media(min-width:1001px) and (min-height:521px){
+  #home header{padding-top:var(--nav-y)}
+  #home :is(.brand,nav){top:var(--nav-y)}
+}
+@media(max-width:800px){
+  :root{--nav-size:44px}
+  #home header{padding-top:var(--nav-y)}
+  body .brand{font-size:clamp(16px,4.35vw,22px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+  :root{--nav-y:max(10px,env(safe-area-inset-top));--nav-size:38px}
+  body .brand{font-size:clamp(14px,2.3vw,20px)}
+}
+body nav .talk,body nav button{
+  pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;
+  height:var(--nav-size);padding:0 clamp(12px,1.22vw,28px);
+  font-size:clamp(11px,.96vw,19px);font-weight:600;text-transform:uppercase;
+  gap:.7em;white-space:nowrap;transition:background .24s,color .24s,transform .24s
+}
+body nav .talk:hover,body nav button:hover{background:#183aff;color:white;transform:translateY(-2px)}
+body nav button{color:#12131c}
+body nav :is(button,.talk):focus-visible,.brand:focus-visible{outline:2px solid var(--accent-blue);outline-offset:3px;box-shadow:0 0 0 4px white}
+body nav .talk{box-shadow:0 0 0 1px #ffffff36}
+body nav [data-panel=menu] i{transition:transform .32s var(--ease-out)}
+body nav [data-panel=menu]:hover i{transform:rotate(90deg) translateX(-.24em)}
+body nav [data-panel=menu][aria-expanded=true]{background:var(--accent-blue);color:white}
+body nav #motion{padding:0;width:var(--nav-size)}
+body nav #language{padding-inline:1.15em}
+body nav i{display:inline-block}
+html.deep-link{scroll-behavior:auto}
+html:has(dialog[open]){overflow:hidden}
+dialog:has(#menu:not([hidden])){
+  position:fixed;inset:clamp(16px,4vw,55px) 5vw auto auto;margin:0;
+  width:min(90vw,490px);max-height:88svh;padding:24px 28px;
+  color:#0c0d14;background:#f5f5fc;border-radius:26px;overflow:auto;
+  box-shadow:0 15px 80px #0002
+}
+dialog:has(#menu:not([hidden]))::backdrop{background:#04081973;backdrop-filter:blur(8px)}
+dialog:has(#menu:not([hidden])) #panel-title{
+  font-size:14px;line-height:38px;font-weight:500;text-transform:uppercase;
+  color:#55586d;letter-spacing:.04em;margin:0 0 16px
+}
+dialog:has(#menu:not([hidden])) #close{width:38px;height:38px;background:#12131c;color:white}
+dialog:has(#menu:not([hidden])) #close:hover{background:#193aff}
+dialog #menu{max-height:none;overflow:visible}
+dialog #menu :is(a,button){text-transform:uppercase}
+dialog #menu .destinations,dialog #menu .shortcuts{padding:0;border:0;color:#0c0d14}
+#menu .destinations a{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid #10132321;min-height:46px;padding:.32em 0;
+  font-size:clamp(23px,3.5svh,33px);font-weight:460;letter-spacing:var(--label-spacing);
+  line-height:1.15;transition:padding .25s,color .25s
+}
+#menu .destinations a::after{content:'↗';font-size:.72em;opacity:0}
+#menu .destinations a[aria-current]::after{content:'';width:10px;height:10px;border-radius:50%;background:currentColor;opacity:1}
+#menu .destinations a:is(:hover,:focus-visible,[aria-current]),#menu .shortcuts a:hover{color:#173aff}
+#menu .destinations a:is(:hover,:focus-visible){padding-inline:.25em}
+#menu .destinations a:is(:hover,:focus-visible)::after{opacity:1}
+dialog #menu .shortcuts{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid #10132321;padding:12px 0;gap:0 1em}
+#menu .shortcuts a{font-size:15px;color:#535569;line-height:1.2;padding:10px 0}
+dialog #menu #lang{display:block;font-size:15px;color:#173aff;padding:14px 0 0}
+@media(max-width:1100px){
+ body nav .talk{display:none}
+}
+@media(max-width:600px){
+ body nav .talk,body nav button{padding:0 11px;font-size:11px}
+ body nav #language{padding:0 9px}
+ body nav i{display:none}
+ dialog:has(#menu:not([hidden])){padding:16px 21px;border-radius:20px;max-height:calc(100svh - 36px)}
+ #menu .destinations a{font-size:22px}
+}
+@media(max-width:430px){
+ dialog #menu .shortcuts{grid-template-columns:1.22fr 1fr;column-gap:10px}
+ #menu .shortcuts a{font-size:clamp(13px,3.85vw,15px)}
+}
+@media(max-width:365px){
+ body nav #language{display:none}
+ #menu .destinations a{font-size:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ dialog[open]:has(#menu:not([hidden])){transform-origin:top right;animation:unfold .42s cubic-bezier(.18,.8,.2,1)}
+ dialog[open] #menu .destinations a{animation:menu-entry .38s .06s backwards}
+ dialog[open] #menu .shortcuts{animation:menu-entry .4s .14s backwards}
+ @keyframes unfold{from{opacity:0;transform:translateY(-8px) scale(.89);clip-path:inset(0 0 78% 48% round 26px)}to{opacity:1;transform:none;clip-path:inset(0 round 26px)}}
+ @keyframes menu-entry{from{opacity:0;transform:translateY(10px)}}
+ @view-transition{navigation:auto}
+ ::view-transition-group(root){animation-duration:.62s}
+ ::view-transition-image-pair(root){isolation:isolate;background:#193bfa}
+ ::view-transition-old(root){animation:page-away .52s cubic-bezier(.72,0,.28,1) both;mix-blend-mode:normal}
+ ::view-transition-new(root){animation:page-in .53s .09s cubic-bezier(.72,0,.28,1) both;mix-blend-mode:normal}
+ @keyframes page-away{to{transform:translateY(-12%);clip-path:inset(0 0 100%)}from{clip-path:inset(0)}}
+ @keyframes page-in{from{transform:translateY(12%);clip-path:inset(100% 0 0)}to{transform:none;clip-path:inset(0)}}
+ /* Direct visits to lighter pages and browsers without cross-document transitions. */
+ html:not(.native-swap,.project-swap) body:not(.full-intro)::before{
+   content:'BLACK SHARK';pointer-events:none;position:fixed;inset:0;z-index:999;
+   display:grid;place-items:center;background:#101118;color:white;
+   font-size:clamp(22px,4vw,80px);font-weight:550;letter-spacing:-.05em;
+   animation:brand-out .56s .14s cubic-bezier(.72,0,.25,1) both
+ }
+ html.internal:not(.native-swap,.project-swap) body:not(.full-intro)::before{
+   background:#193bfa;content:'';animation-duration:.36s;animation-delay:0s
+ }
+ @keyframes brand-out{to{transform:translateY(-101%);visibility:hidden}}
+}
+@media(max-height:660px){
+ dialog:has(#menu:not([hidden])){padding-block:12px}
+ dialog:has(#menu:not([hidden])) #panel-title{margin-bottom:6px}
+ #menu .destinations a{font-size:20px;min-height:40px}
+ dialog #menu .shortcuts{padding-block:6px}
+ #menu .shortcuts a{padding-block:8px}
+ dialog #menu #lang{padding-top:8px}
+}
+@media(max-height:480px) and (min-width:560px){
+ dialog #menu .destinations{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+ #menu .destinations a{font-size:17px}
+ dialog #menu .shortcuts{grid-template-columns:repeat(3,1fr)}
+ #menu .shortcuts a{font-size:13px}
+}
+
+/* Shared chapter cues and reading rhythm. */
+body>.brand.on-blue{mix-blend-mode:normal;color:white;text-shadow:0 1px 5px #0004}
+.chapter-progress{display:inline-flex;align-items:center;gap:.28em;vertical-align:middle;margin-left:1em}
+.chapter-progress span{width:clamp(22px,2.8vw,65px);height:2px;background:#9094a75c}
+.chapter-progress span::before{content:"";display:block;height:100%;background:currentColor;transform-origin:left;transform:scaleX(var(--amount,0))}
+.explain .chapter-progress{color:#99acff}
+.details .chapter-progress{color:var(--accent-blue)}
+:is(.explain,.details) small{font-variant-numeric:tabular-nums}
+:is(.copy,.intro,.salute,.explain,.details,.service-copy,.caption,.studio-profile,.end-action) p{text-wrap:pretty}
+:lang(zh) :is(.copy,.bench,.salute,.workbench,.fields,.preview,.caption,.case-guide,.case-question,.summary) p,
+:lang(zh) :is(.summary,.case-guide,.case-question){letter-spacing:var(--text-spacing);line-height:1.65}
+:is(.bench,.flight,.launch) :is(.action,.pill,.begin){
+ min-height:48px;font-size:clamp(14px,1.12vw,24px);font-weight:520;
+ gap:1.8em;transition:background .3s,color .3s,transform .35s var(--ease-out)
+}
+:is(.bench,.flight,.launch) :is(.action,.pill,.begin):active{transform:scale(.97)}
+@media(hover:hover){
+ :is(.action,.pill,.begin):hover{transform:translateY(-3px)}
+}
+@media(max-height:520px){
+ :is(.bench,.flight,.launch) :is(.action,.pill,.begin){min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  body:not(:has(#motion.paused)) :is(.section-title,.end-action,.end-links,.end-line,.cases>h2,.example>div,.caption,.fields h2,#demo>h2){
+   animation:section-enter linear both;animation-timeline:view();animation-range:entry 0% entry 85%;
+  }
+  .reel .track .site-end *{animation:none}
+  @keyframes section-enter{from{opacity:.24;translate:0 min(3vw,32px)}to{opacity:1;translate:0 0}}
+ }
+ @supports(interpolate-size:allow-keywords){
+  body:not(:has(#motion.paused)) .guide details::details-content{
+    interpolate-size:allow-keywords;block-size:0;overflow:clip;
+    transition:block-size .42s var(--ease-out),content-visibility .42s allow-discrete,opacity .28s;
+    opacity:0
+  }
+  body:not(:has(#motion.paused)) .guide details[open]::details-content{block-size:auto;opacity:1}
+ }
+}
+
+:is(.bench .intro,.stage .copy)[inert]{opacity:0}
+:is(.bench .details,.stage .explain)[aria-hidden="false"]{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) :is(.bench .intro,.stage .copy,.bench .details,.stage .explain){
+   transition:opacity .16s ease-out,translate .32s var(--ease-out)
+ }
+ body:not(.still) :is(.bench .intro,.stage .copy):not([inert]),
+ body:not(.still) :is(.bench .details,.stage .explain)[aria-hidden="false"]{transition-delay:.14s}
+ body:not(.still) :is(.bench .intro,.stage .copy)[inert]{translate:0 -16px}
+ body:not(.still) :is(.bench .details,.stage .explain)[aria-hidden="true"]{translate:0 16px}
+}
+
+/* The symbol follows the wordmark on light, dark and blue surfaces. */
+.brand,.end-line a:first-child{display:inline-flex;align-items:center;gap:.32em}
+.brand::before,.end-line a:first-child::before{
+  content:"";width:1.16em;aspect-ratio:1;flex:none;background:currentColor;
+  -webkit-mask:url(brand/fin.svg) center/contain no-repeat;
+  mask:url(brand/fin.svg) center/contain no-repeat
+}
+.end-line a:first-child::before{background:#193aff}
+@media(max-width:420px){body .brand{font-size:15px}}
+[data-offscreen] :is(span,.wave,.today,.pointer,.trend,.trail,img,g){animation-play-state:paused!important}
+
+/* Keep touch navigation on the viewport even during inertial scrolling.
+   The empty grid row reserves the header's original space on phones. */
+@media(pointer:coarse){
+  #home :is(.brand,nav){position:fixed;top:var(--nav-y);translate:none;z-index:3}
+  #home .brand{left:max(5vw,env(safe-area-inset-left))}
+  #home nav{right:max(5vw,env(safe-area-inset-right))}
+  .crew-steps button{height:44px}
+  :is(button,a,summary,select){touch-action:manipulation}
+}
+@media(pointer:coarse) and (max-width:800px), (pointer:coarse) and (max-aspect-ratio:4/5){
+  #home header::before{content:'';height:var(--nav-size)}
+}
+@media(pointer:coarse) and (min-width:801px) and (max-width:1000px) and (min-aspect-ratio:4/5){
+  #home h1{grid-column:2}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  #home header::before{display:none}
+  #home header{justify-content:center;padding-top:var(--nav-y)}
+  #home h1{max-width:42vw}
+}
+@media(pointer:coarse){
+  dialog:has(#menu:not([hidden])){
+    top:max(env(safe-area-inset-top),min(4vw,22px));
+    right:max(5vw,env(safe-area-inset-right));
+    max-height:calc(100svh - max(env(safe-area-inset-top),min(4vw,22px)) - max(12px,env(safe-area-inset-bottom)))
+  }
+  dialog:has(#menu:not([hidden])) #close{position:sticky;top:0;z-index:1}
+  dialog #menu #lang{min-height:44px}
+  #menu .shortcuts a{display:flex;align-items:center;min-height:40px}
+}
+@media(pointer:coarse) and (max-height:480px) and (min-width:560px){
+  dialog #menu #lang{position:absolute;top:9px;right:78px;width:auto;padding:0;border:0}
+  dialog #menu .shortcuts{padding-block:0}
+  #menu .shortcuts a{min-height:36px}
+}
