@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>黑鲨智能科技｜中小企业 AI 解决方案与定制软件开发</title>
 <meta name="description" content="黑鲨智能科技为中小企业和传统行业提供企业 AI、定制软件、空间导视与智慧停车服务。从查资料、重复录入、场内找路和出口排队等问题入手，了解如何做试点、验证效果。">
@@ -335,6 +336,11 @@
   <video controls playsinline preload="none" data-zh-film="media/company-zh.mp4" data-en-film="media/company-en.mp4"></video>
 </dialog>
 <script type="module" src="showreel.js"></script>
+<script>
+if(document.documentElement.lang==='en'){
+  for(const el of document.querySelectorAll('[data-en]'))el.innerHTML=el.dataset.en
+}
+</script>
 <script src="footer.js?v=9"></script>
 <script src="navigation.js"></script>
 <script type="module" src="hero.js"></script>

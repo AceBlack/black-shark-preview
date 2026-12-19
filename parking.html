@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>智慧停车｜单车位道闸与共享停车｜黑鲨智能科技</title>
 <meta name="description" content="了解黑鲨自研单车位道闸系统，通过三维演示体验车辆入位、独立计费和缴费放行，查看商业综合体共享停车运营模式及业主分成试算。">
@@ -218,6 +219,11 @@
   <video controls playsinline preload="none" data-zh-film="media/visit-zh.mp4" data-en-film="media/visit-en.mp4"></video>
 </dialog>
 <script type="module" src="showreel.js"></script>
+<script>
+if(document.documentElement.lang==='en'){
+  for(const el of document.querySelectorAll('[data-en]'))el.innerHTML=el.dataset.en
+}
+</script>
 <script src="footer.js?v=9"></script>
 <script src="navigation.js"></script>
 <script type="module" src="parking.js"></script>

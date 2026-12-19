@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>企业 AI 解决方案｜黑鲨智能科技</title>
 <meta name="description" content="从制造业询价报价、企业知识库到售后服务，了解中小企业如何用 AI 连接现有系统，减少重复录入与查找，保留人工复核，并估算试点节省的工时。">
@@ -113,6 +114,11 @@
 <h2 id="panel-title"></h2>
 <div id="menu" hidden></div>
 </dialog>
+<script>
+if(document.documentElement.lang==='en'){
+  for(const el of document.querySelectorAll('[data-en]'))el.innerHTML=el.dataset.en
+}
+</script>
 <script src="footer.js?v=9"></script>
 <script src="navigation.js"></script>
 <script type="module" src="solutions.js"></script>

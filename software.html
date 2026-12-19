@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>定制软件开发与业务系统集成｜黑鲨智能科技</title>
 <meta name="description" content="了解黑鲨如何对接销售和仓库的现有系统，减少订单重复录入与变更漏记。查看接口评估、试点验收、AI 辅助报价和团队排期原型。">
@@ -124,6 +125,11 @@
 <h2 id="panel-title"></h2>
 <div id="menu" hidden></div>
 </dialog>
+<script>
+if(document.documentElement.lang==='en'){
+  for(const el of document.querySelectorAll('[data-en]'))el.innerHTML=el.dataset.en
+}
+</script>
 <script src="footer.js?v=9"></script>
 <script src="navigation.js"></script>
 <script type="module" src="software.js?v=11"></script>

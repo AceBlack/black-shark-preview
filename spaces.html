@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>智慧空间｜导视系统、AR 实景导航与智慧停车｜黑鲨智能科技</title>
 <meta name="description" content="从现场勘测、标牌规划到触屏导视和手机地图，了解黑鲨如何为商业综合体、医院与展馆设计室内导视系统、AR 实景导航、互动讲解和智慧停车方案。">
@@ -258,6 +259,11 @@
   <video controls playsinline preload="none" data-zh-film="media/visit-zh.mp4" data-en-film="media/visit-en.mp4"></video>
 </dialog>
 <script type="module" src="showreel.js"></script>
+<script>
+if(document.documentElement.lang==='en'){
+  for(const el of document.querySelectorAll('[data-en]'))el.innerHTML=el.dataset.en
+}
+</script>
 <script src="footer.js?v=9"></script>
 <script src="navigation.js"></script>
 <script type="module" src="spaces.js"></script>

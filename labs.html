@@ -3,6 +3,7 @@
 <head>
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get('lang')==='en') document.documentElement.lang='en'</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI 实验室｜智能客服、知识库与工作流｜黑鲨智能科技</title>
 <meta name="description" content="通过三组可操作的示例，体验智能客服、企业知识检索和会议待办整理。切换条件，查看助手建议、资料依据和人工复核步骤。">
@@ -99,6 +100,11 @@
 <h2 id="panel-title"></h2>
 <div id="menu" hidden></div>
 </dialog>
+<script>
+if(document.documentElement.lang==='en'){
+  for(const el of document.querySelectorAll('[data-en]'))el.innerHTML=el.dataset.en
+}
+</script>
 <script src="footer.js?v=9"></script>
 <script src="navigation.js"></script>
 <script type="module" src="labs.js?v=11"></script>
