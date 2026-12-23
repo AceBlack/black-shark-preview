@@ -229,3 +229,23 @@ body:has(#motion.paused) .expertise-flow{background-image:linear-gradient(#03040
 @media(max-width:760px){
  .studio-profile{grid-template-columns:1fr;gap:32px;padding-bottom:64px;margin-bottom:64px}
 }
+
+/* Downloads follow the company film and stay out of the initial media load. */
+#practice{padding-top:max(9vw,calc(var(--nav-y) + var(--nav-size) + 24px))}
+.profile-files{margin-top:1em}
+.profile-files a{
+  display:flex;align-items:center;gap:.6em;min-height:50px;margin:0;
+  border-color:#ffffff40;padding:.9em 0;font-size:clamp(15px,1.2vw,28px);
+  transition:border-color .24s
+}
+.profile-files .profile-filetype{
+  font-size:.78em;letter-spacing:.04em;color:#aab5d4;margin-left:auto
+}
+.profile-files svg{width:1.3em;height:1.3em;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.profile-files a:is(:hover,:focus-visible){border-color:#7693ff}
+@media(prefers-reduced-motion:no-preference){
+  body:not(.still) .profile-files svg{transition:transform .4s var(--ease-out),color .2s}
+  body:not(.still) .profile-files a:hover svg{color:#7896ff;transform:translate(.14em,-.14em)}
+  body:not(.still) .profile-files [download]:hover svg{transform:translateY(.14em)}
+}
+@media(max-width:760px){.profile-files{max-width:460px}}

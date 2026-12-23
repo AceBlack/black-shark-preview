@@ -15,13 +15,13 @@ const pages={
   ['智慧空间｜导视系统、AR 实景导航与智慧停车｜黑鲨智能科技','从现场勘测、标牌规划到触屏导视和手机地图，了解黑鲨如何为商业综合体、医院与展馆设计室内导视系统、AR 实景导航、互动讲解和智慧停车方案。']],
  solutions:[
   ['AI Solutions for Small and Midsize Businesses | Black Shark','See how AI can help sales teams prepare quotes, find current procedures and review returns. Compare sample workflows and estimate staff time saved.'],
-  ['企业 AI 解决方案｜黑鲨智能科技','从制造业询价报价、企业知识库到售后服务，了解中小企业如何用 AI 连接现有系统，减少重复录入与查找，保留人工复核，并估算试点节省的工时。']],
+  ['企业 AI 解决方案｜黑鲨智能科技','从门店采购报价、企业知识库到售后服务，了解中小企业如何用 AI 连接现有系统，减少重复录入与查找，保留人工复核，并估算试点节省的工时。']],
  software:[
   ['Custom Software & Business Systems | Black Shark','Connect sales and warehouse systems to avoid retyping orders. See how to plan a pilot, handle updates and test custom software before rollout.'],
   ['定制软件开发与业务系统集成｜黑鲨智能科技','了解黑鲨如何对接销售和仓库的现有系统，减少订单重复录入与变更漏记。查看接口评估、试点验收、AI 辅助报价和团队排期原型。']],
  labs:[
-  ['AI Labs | Support, Knowledge & Workflows | Black Shark','Try three interactive simulations for customer service, knowledge search and task automation. Compare recommendations, sources and human review steps.'],
-  ['AI 实验室｜智能客服、知识库与工作流｜黑鲨智能科技','通过三组可操作的示例，体验智能客服、企业知识检索和会议待办整理。切换条件，查看助手建议、资料依据和人工复核步骤。']],
+  ['AI Labs | Sales Quotes, Support and Workflows | Black Shark','Try a sample sales quote. Check price sources, resolve missing details and approve a draft. Explore support, knowledge search, automation and a parking outage simulation.'],
+  ['AI 实验室｜报价助手、智能客服与工作流｜黑鲨智能科技','试用 AI 报价助手，从门店采购询价中提取型号和数量，核对价目表、补齐规格并复核报价草稿。还可体验智能客服、知识检索、自动化和道闸断网实验。']],
  services:[
   ['Product Design, Development & Support | Black Shark','Compare deliverables for prototyping, software engineering, AI assistants and ongoing support. See how a pilot works and what to prepare for a project.'],
   ['产品设计、软件开发与交付服务｜黑鲨智能科技','了解产品设计与原型验证、定制应用、企业 AI 助手和上线维护的交付内容。查看试运行流程、验收方法与常见合作问题。']],
@@ -29,10 +29,13 @@ const pages={
   ['Contact Black Shark | Talk to Our Team','Contact the Black Shark team by email, X, phone or WeChat to discuss enterprise AI, custom software, smart parking or wayfinding.'],
   ['联系我们｜黑鲨智能科技','通过微信、公众号、电话、邮箱或 X 联系河南黑鲨智能科技有限公司，咨询企业 AI、定制软件、智慧停车和空间导视项目。']],
  projects:[
-  ['Software Prototypes & Industry Case Studies | Black Shark','Explore smart spaces and try two software prototypes. Read independent analyses of Allbirds store fulfillment and Ada customer support with links to the original stories.'],
-  ['行业案例与交互原型｜黑鲨智能科技','探索智慧空间应用场景，体验咖啡预点单与团队排期原型，阅读 Allbirds 门店发货与 Ada 智能客服的第三方公开案例解读，并查看原始资料。']]
+  ['Our Products, Prototypes & Case Studies | Black Shark','Explore our individual parking barrier and digital wayfinding, try two software prototypes and read independent analyses of Allbirds and Ada.'],
+  ['自研产品与行业案例｜黑鲨智能科技','了解黑鲨自研单车位道闸和智慧空间导视，体验咖啡预点单与团队排期原型，阅读 Allbirds 和 Ada 的第三方公开案例解读。']]
 }
 const stories={
+ 'bay-barrier':[
+  ['Individual Parking Barrier | Black Shark Engineering','Follow a parking session from payment at the bay to a single release command. Try a network outage and see how owners can offer unused hours.'],
+  ['单车位道闸｜黑鲨智能科技自研产品复盘','黑鲨自研单车位道闸，把停车缴费从出口分散到各个车位。通过三维模型和交互模拟，了解车位结算、断网重试、放行核验与闲时共享。']],
  coffee:[
   ['Morning Pickup | Mobile Ordering Prototype | Black Shark','Compare drinks, prices and pickup estimates in a mobile ordering concept. Preview a sample ticket without placing an order.'],
   ['咖啡预点单｜移动端点单概念原型｜黑鲨智能科技','切换饮品，比较价格与等待时间，预览模拟取餐单。体验如何在顾客付款前展示取餐时间，帮助顾客判断是否来得及。']],

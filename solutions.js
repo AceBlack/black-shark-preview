@@ -1,3 +1,4 @@
+import {examples,inquiry} from './quote-book.js'
 import {initialChinese,setLanguage} from './language.js'
 import {pageControls} from './page-controls.js'
 
@@ -8,13 +9,12 @@ const select=$('#condition')
 let zh=initialChinese,choice=new URLSearchParams(location.search).get('workflow')==='knowledge'?1:0,variant=0
 const workflows=[
  {
-  ask:['“Can you ship 200 sets of the same bearings by Friday?”','“上次那款轴承，200 套，周五能发吗？”'],
-  before:['Sales searches old emails for the model, copies prices from a spreadsheet and calls the warehouse to check stock.','销售翻邮件找型号，打开表格抄价格，再打电话问仓库还有多少货。'],
+  before:['Sales checks the inquiry against price lists from different months, copies the prices and calculates line totals.','销售逐项核对邮件和不同月份的价目表，抄下单价，再计算每一项的金额。'],
   metric:['Time per quote, missing fields and manual corrections.','每份报价耗时、漏填字段和人工修改次数。'],
   cases:[
-   [['Only 150 sets available','库存只有 150 套'],['The customer confirmed model B. Inventory shows 150 sets, leaving 50 short.','客户已确认 B 型号。库存系统显示可用 150 套，还缺 50 套。'],['“Would you accept two shipments? We’re checking when the remaining 50 sets will be ready.”','“您能接受分批发货吗？我们正在确认剩余 50 套的补货时间。”'],['Sales checks replenishment with the warehouse before promising a ship date.','销售向仓库确认补货日期，再和客户约定发货时间。']],
-   [['Two previous models','历史订单有两个型号'],['The last two orders list models A and B. The email gives a quantity but no model.','最近两笔订单分别是 A 和 B 型号。邮件写明了数量，没写型号。'],['“Was it model A or model B? We’ll check availability once you confirm.”','“请问您需要 A 型号还是 B 型号？确认后我们就为您核对库存。”'],['Sales confirms the model before looking up a price.','销售核实型号，避免套用另一款的价格。']],
-   [['Stock and price confirmed','库存充足，价格已核实'],['Model B has 240 sets available. The current price list shows ¥80 per set.','B 型号可用 240 套，有效价目表显示单价 80 元。'],['“200 sets of model B at ¥80 each total ¥16,000. Proposed shipment on Friday.”','“B 型号 200 套，单价 80 元，合计 16,000 元，拟于周五发货。”'],['Sales verifies discounts and dispatch capacity before sending the quote.','销售核对客户折扣和周五发货能力，确认后发送报价。']]
+   [['Complete specifications','规格齐全'],['Three products match the June list. The May list has expired.','三项商品都能在 6 月价目表中找到。5 月版本已经过期。'],['“We have the quantities and specifications for all three items. We’ll confirm the prices and send an itemised quote.”','“三项商品的数量和规格已齐全，我们核对单价后给您分项报价。”'],['Check each price against its source. Only approved lines count towards the total.','逐条查看价格出处。只有销售复核过的行才计入合计。']],
+   [['Missing paper width','热敏纸缺少纸宽'],['The inquiry lists 30 rolls. Both 58 mm and 80 mm paper are available at different prices.','邮件里只写了 30 卷热敏纸。58 mm 和 80 mm 两种纸宽，单价不同。'],['“Should we quote for 58 mm or 80 mm rolls?”','“请问需要 58 mm 还是 80 mm 的热敏纸？”'],['Confirm the width with the buyer before pricing this line. The other two items can be checked now.','先核对另外两项，等客户确认纸宽后再补这一行的单价。']],
+   [['Two prices for P1','P1 小票机价格冲突'],['The P1 printer appears on both the standard and store price lists. Both are current.','P1 小票机在通用表和门店专用表上有两个单价，询价当天都在有效期内。'],['“We’re checking which price applies to your store before confirming the printer total.”','“我们正在核实贵店适用的价格，确认后再列出小票机的金额。”'],['Sales verifies the store’s eligibility, selects a price source and reviews the amount.','由销售核实门店适用范围，选择正确的价目表，再复核金额。']]
   ]
  },{
   ask:['“Which packing checklist do we use for this order?”','“这批货该用哪一版包装清单？”'],
@@ -36,7 +36,16 @@ const workflows=[
 ]
 function showCase(){
  const item=workflows[choice],row=item.cases[variant]
- for(const [id,copy] of Object.entries({ask:item.ask,before:item.before,metric:item.metric,facts:row[1],draft:row[2],review:row[3]}))$('#'+id).textContent=copy[+zh]
+ const open=$('#open-quote')
+ $('.request').classList.toggle('sales',!choice)
+ open.hidden=choice!==0
+ if(!choice){
+  const target=new URL('labs.html#quote',location.href)
+  target.searchParams.set('example',examples[variant])
+  if(!zh)target.searchParams.set('lang','en')
+  open.href=target.href
+ }
+ for(const [id,copy] of Object.entries({ask:choice?item.ask:[inquiry(examples[variant],false),inquiry(examples[variant],true)],before:item.before,metric:item.metric,facts:row[1],draft:row[2],review:row[3]}))$('#'+id).textContent=copy[+zh]
  if(playing())document.querySelectorAll('.response>div').forEach((node,i)=>node.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:440,delay:i*85,fill:'backwards',easing:'ease-out'}))
 }
 function workflow(){
@@ -75,7 +84,7 @@ const clamp=x=>Math.max(0,Math.min(1,x))
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
 let scene,p=0
 const headers=[$('body>.brand'),$('body>nav')]
-const controls=[...document.querySelectorAll('.choices, #condition, .estimate input, #pilot .go')]
+const controls=[...document.querySelectorAll('.choices, #condition, #open-quote, .estimate input, #pilot .go')]
 function clearControls(){
  const rects=controls.map(node=>node.getBoundingClientRect())
  for(const node of headers){

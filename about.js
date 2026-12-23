@@ -1,3 +1,4 @@
+import {companyHistory} from './history.js'
 import {expertise} from './expertise.js'
 import {teamControls} from './team.js'
 import {initialChinese,setLanguage} from './language.js'
@@ -8,9 +9,13 @@ let zh=initialChinese,running=!reduced.matches
 let revealing=!!document.querySelector("#loading:not([hidden])")
 let frame,previousProgress,progress,time=0,last=0,draw,x=-2,y=-2,mx=-2,my=-2
 const updateExpertise=expertise(()=>running)
+const historyPanel=companyHistory(()=>running)
 const crew=teamControls($('.crew'),request)
 function language(){
   setLanguage(zh)
+  for(const link of document.querySelectorAll('[data-profile]')){
+    link.href='media/Black-Shark-Profile-'+(zh?'zh':'en')+'.'+link.dataset.profile
+  }
   $('#prev').ariaLabel=zh?'上一项':'Previous'
   $('#next').ariaLabel=zh?'下一项':'Next'
   $('#close').ariaLabel=zh?'关闭':'Close'
@@ -19,6 +24,7 @@ language()
 function refresh(){
   previousProgress=null
   updateExpertise()
+  historyPanel(zh)
   $('.crew').classList.toggle('motion-off',!running)
   motion.classList.toggle('paused',!running)
   motion.ariaLabel=running?(zh?'暂停动画':'Pause motion'):(zh?'播放动画':'Play motion')
@@ -109,7 +115,7 @@ function render(now){
   if(!running||progress==null||Math.abs(target-progress)>.56||Math.abs(target-progress)<.0003)progress=target
   else progress+=(target-progress)*(1-Math.exp(-13*dt))
   const p=progress
-  if(scrollY>distance+h&&previousProgress===p)return
+  if(scrollY>=distance+h-1&&previousProgress===p)return
   if(running&&!revealing){
     time+=dt
     if(mx<0){x=y=-2}
@@ -127,8 +133,8 @@ function render(now){
   }
   const start=ease(0,.185),fold=ease(0,.52)**.58,fall=ease(.29,.81),end=ease(.65,1.05)
   const title=1-ease(.006,.109)
-  $('h1').style.opacity=$('.explore').style.opacity=title
-  $('.explore').style.visibility=title?'visible':'hidden'
+  $('h1').style.opacity=$('.voyage-links').style.opacity=title
+  $('.voyage-links').style.visibility=title?'visible':'hidden'
   const team=crew(p,dt,zh,running,ease,scrollY>=distance)
   // Follow the last visible caption once per descent, then leave the reader in control.
   if(scrollY<distance-h*.12)leaving=false

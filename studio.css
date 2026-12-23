@@ -73,6 +73,11 @@ main{overflow:clip}
 #reel.warping canvas{object-fit:fill}
 .watch em{scale:var(--play-size)}
 .marks b{transform:rotate(calc((1 - var(--open))*45deg));transition:none}
+.studio-story{display:inline-flex;align-items:center;min-height:44px;margin-bottom:.85em;gap:1em;font-size:clamp(14px,1.1vw,22px);font-weight:520;letter-spacing:var(--label-spacing)}
+.studio-story span:first-child{background:#193aff;color:white;border-radius:2em;padding:.34em .83em;letter-spacing:.035em}
+.studio-story span:last-child{color:#193aff;font-size:1.3em;transition:transform .3s}
+.studio-story:hover{color:#193aff}
+@media(prefers-reduced-motion:no-preference){.studio-story:hover span:last-child{transform:translate(3px,-3px)}}
 .studio-actions{display:flex;align-items:center;gap:1em 1.5em;flex-wrap:wrap;margin-top:4.5vw}
 .studio-actions #approach{margin-top:0}
 .studio-actions a{font-size:clamp(14px,1.13vw,24px);color:#173aff}

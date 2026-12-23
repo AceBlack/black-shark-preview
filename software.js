@@ -1,3 +1,4 @@
+import {orderSync} from './order-sync.js'
 import {chapterCue} from './chapters.js?v=2'
 import {initialChinese,setLanguage} from './language.js'
 import {pageControls} from './page-controls.js'
@@ -36,6 +37,7 @@ function plan(){
 start.onchange=rounds.onchange=plan
 $('#reset').onclick=()=>{start.selectedIndex=2;rounds.selectedIndex=0;plan()}
 const playing=pageControls(language)
+orderSync(playing)
 const intro=$('.intro'),details=$('.details'),bench=$('.bench'),build=$('.build')
 const cue=chapterCue(intro,details,playing)
 let progress=0,chapter=-1,scene

@@ -1,6 +1,8 @@
+import {paymentPoster} from './bay-art.js'
 import {mountScene} from './project-scenes.js'
 const $=s=>document.querySelector(s)
 const themes={
+  'bay-barrier':['#050c22','#eaf2ff','#80c2ff','A18','BLACK SHARK / PARKING'],
   coffee:['#1b1512','#ffe7c8','#ff7638','Morning','PICKUP / № 18'],
   support:['#171327','#eee6ff','#b99afa','Hello.','ADA / SUPPORT'],
   retail:['#10221e','#e6f5d7','#c1f46f','In store','ALLBIRDS / RETAIL'],
@@ -171,7 +173,8 @@ export function showFilm(id){
   html.style.setProperty('--accent',accent)
   $('.poster strong').textContent=word
   $('.poster span').textContent=caption
-  $('.poster svg').innerHTML=artwork(id)
+  if(id==='bay-barrier')paymentPoster($('.poster'),html.lang==='zh')
+  else $('.poster svg').innerHTML=artwork(id)
   study.setAttribute('aria-label',$('.study h2').textContent)
   const workflow=$('.workflow'),cueScene=mountScene(id)
   const desktop=matchMedia('(min-width: 901px) and (min-height: 600px) and (pointer: fine)')
@@ -296,7 +299,13 @@ export function showFilm(id){
     if(active)request()
   }
   function visit(panel){
-    if(!distance)return panel.scrollIntoView({block:'center'})
+    if(!distance){
+      if(id==='bay-barrier'&&panel===study){
+        const top=Math.max($('nav').getBoundingClientRect().bottom+20,(innerHeight-panel.offsetHeight)/2)
+        scrollTo({top:scrollY+panel.getBoundingClientRect().top-top,behavior:'instant'})
+      }else panel.scrollIntoView({block:'center'})
+      return
+    }
     scrollTo({top:stops[panels.indexOf(panel)],behavior:'instant'})
   }
   $('.jump').onclick=()=>{
@@ -325,4 +334,8 @@ export function showFilm(id){
   desktop.onchange=queueMeasure
   new MutationObserver(queueMeasure).observe($('#motion'),{attributes:true,attributeFilter:['class']})
   measure()
+  if(id==='bay-barrier'&&location.hash==='#booking'){
+    visit(study)
+    position=scrollY
+  }
 }

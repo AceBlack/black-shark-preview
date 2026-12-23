@@ -1,3 +1,4 @@
+import {paymentDrawing,paymentMotion} from './bay-art.js'
 // Illustrative workflows. All times, orders and locations are sample data.
 const tr=(en,zh)=>document.documentElement.lang==='zh'?zh:en
 const ink='var(--ink)',accent='var(--accent)',base='var(--base)'
@@ -124,6 +125,7 @@ function stores(){
 export function mountScene(id){
   const scene=document.querySelector('.workflow')
   const [draw,description]={
+    'bay-barrier':[paymentDrawing,tr('When the connection returns, two notifications for order A18–01 result in one entry and one release.','断网恢复后，同一订单的两次付款通知只记一笔账，下发一次放行指令。')],
     coffee:[pickup,tr('A latte ordered at 08:12 is ready six minutes later.','8 点 12 分预订一杯拿铁，预计六分钟后取餐。')],
     schedule:[planner,tr('Moving the start to Wednesday moves review to Thursday and release to Friday.','开工日从周一改到周三，评审移至周四，发布移至周五。')],
     retail:[stores,tr('The warehouse is out of stock. The store ships its last pair.','仓库缺货，门店为网店订单发出最后一双鞋。')],
@@ -132,6 +134,9 @@ export function mountScene(id){
   scene.setAttribute('aria-label',tr('Illustration. ','示意动画。')+description)
   scene.innerHTML=`<svg viewBox="0 0 960 600" aria-hidden="true">${draw()}</svg>
     <figcaption>${tr('Illustrative workflow','流程示意')}　 /　${tr('Sample data','模拟数据')}</figcaption>`
+  if(id==='bay-barrier'){
+    scene.querySelector('figcaption').textContent=tr('Simulation · A18–01 has already been recorded, so the gate ignores the repeated notice.','模拟流程 · 系统查到订单 A18–01 已入账，再次收到通知时就跳过这笔订单。')
+  }
   const paint=directors[id](scene)
   let visible=false,frame=0,last=0,progress=0,scrollCue=0,paused=false,canFinish=false
   const dialog=document.querySelector('dialog')
@@ -196,6 +201,7 @@ const move=(node,x,y,extra='')=>node.setAttribute('transform',`translate(${x} ${
 const fade=(node,t)=>node.setAttribute('opacity',t)
 
 const directors={
+  'bay-barrier':paymentMotion,
   schedule(scene){
     const bars=scene.querySelectorAll('.shift'),cursor=scene.querySelector('.drag'),column=scene.querySelector('.column')
     return p=>{

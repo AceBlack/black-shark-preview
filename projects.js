@@ -1,6 +1,7 @@
-import {showFilm,zoomLinks} from './project-film.js?v=6'
+import {showFilm,zoomLinks} from './project-film.js?v=7'
 import {initialChinese,setLanguage} from './language.js'
 import {pageControls} from './page-controls.js'
+import {bookingDemo} from './bay-study.js'
 import {prototype} from './prototype.js'
 
 const $=s=>document.querySelector(s)
@@ -8,6 +9,12 @@ const zh=initialChinese
 const tr=(en,cn)=>zh?cn:en
 const projects=[
   {
+    id:'bay-barrier',
+    title:tr('Individual parking barrier','单车位道闸'),
+    label:tr('Black Shark product · 3D render and simulation','黑鲨自研 · 三维模型与流程模拟'),
+    question:tr('Why make every driver pay at the same exit?','缴费这一步，能挪到出口之前吗？'),
+    copy:tr('When a show ends, one driver looking for a payment code can hold up a whole lane. We built a barrier for each bay so drivers can pay in parallel. The system matches the payment to the right bay before releasing the car.','散场后，前车停下来找付款码，后面的车也得跟着等。黑鲨为每个车位配上独立道闸，把订单与车位号绑定。车主在原地缴费，系统核对订单后抬杆，多辆车就能同时结算。')
+  },{
     id:'coffee',
     title:tr('Morning Pickup','咖啡预点单'),
     label:tr('Concept demo · Mobile ordering','概念演示 · 移动端点单'),
@@ -45,11 +52,20 @@ if(current){
   $('article').hidden=false
   $('article h1').textContent=current.title
   $('.advance').before(footer)
-  $('.still-life img').src='media/'+current.id+'.webp'
+  const cover=$('.still-life img')
+  cover.srcset=`media/${current.id}-800.webp 800w, media/${current.id}.webp 1536w`
+  cover.sizes='(max-width: 900px) 90vw, 72vw'
+  cover.src='media/'+current.id+'.webp'
   $('.synopsis small').textContent=current.label
   $('.synopsis h2').textContent=current.question
   $('.body-copy').textContent=current.copy
-  if(current.url){
+  const bay=current.id==='bay-barrier'
+  if(bay){
+    document.documentElement.classList.add('bay-detail')
+    $('.queue-link').hidden=false
+    $('#bay-study').hidden=false
+    bookingDemo(zh)
+  }else if(current.url){
     $('#public').hidden=false
     $('#public p').textContent=current.note
     $('#public a').href=current.url
@@ -66,12 +82,12 @@ if(current){
   $('.advance').href=url(following.id)
   $('.advance span').textContent=following.title
   $('.advance img').src='media/'+following.id+'.webp'
-  $('.study h2').textContent=current.url?tr('Our design recommendation','黑鲨的设计建议'):current.id==='coffee'?tr('Choose a drink','选择饮品'):tr('Set a start date','选择开工日')
-  $('.jump').textContent=current.url?tr('Design notes →','查看设计建议 →'):tr('Try the demo →','体验演示 →')
+  $('.study h2').textContent=bay?tr('When can A18 be shared?','空出的车位，谁能用？'):current.url?tr('Our design recommendation','黑鲨的设计建议'):current.id==='coffee'?tr('Choose a drink','选择饮品'):tr('Set a start date','选择开工日')
+  $('.jump').textContent=bay?tr('Try a booking →','试试共享时段 →'):current.url?tr('Design notes →','查看设计建议 →'):tr('Try the demo →','体验演示 →')
   showFilm(current.id)
 }else{
   $('.tally span').textContent=String(projects.length+1).padStart(2,'0')
-  $('#grid').innerHTML=projects.map(item=>`
+  $('#grid').innerHTML=projects.filter(item=>item.id!=='bay-barrier').map(item=>`
     <a class="tile" href="${url(item.id)}">
       <div class="frame"><img decoding="async" loading="lazy" srcset="media/${item.id}-800.webp 800w, media/${item.id}.webp 1536w" sizes="(max-width: 760px) 94vw, 48vw" src="media/${item.id}.webp" alt=""></div>
       <small>${item.label}</small>

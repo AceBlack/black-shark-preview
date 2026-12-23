@@ -42,6 +42,7 @@ main #operations{padding-top:5vw}
 .uses>div{border-top:1px solid #ffffff55;padding-top:2.2em}
 .uses p{color:#b9bdcd}
 .pilot a{background:var(--green)}
+.pilot .parking-story{background:#292d43;color:white;margin:0 8px 10px 0}
 .pilot a:hover{background:var(--blue)}
 .pilot h2{margin-top:0}
 .scene:not(.ready) canvas,.scene.ready .fallback{display:none}

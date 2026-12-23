@@ -14,7 +14,7 @@
   'contact.html':['index.html','Home','首页']
  }
  const studio=[
-  ['about.html#practice','Company','公司介绍'],['about.html#team','Our team','团队介绍'],
+  ['about.html#practice','Company','公司介绍'],['about.html#history','Our story','发展历程'],['about.html#team','Our team','团队介绍'],
   ['about.html#expertise','Expertise','技术优势'],['projects.html','Projects','行业案例']
  ]
  const services=[

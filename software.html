@@ -36,9 +36,9 @@
 <link rel="preload" href="vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="guide.css">
-<link rel="stylesheet" href="software.css?v=10">
+<link rel="stylesheet" href="software.css?v=11">
 
-<link rel="stylesheet" href="navigation.css?v=14">
+<link rel="stylesheet" href="navigation.css?v=15">
 <script src="route.js"></script>
 <link rel="stylesheet" href="footer.css?v=9">
 <link rel="stylesheet" href="connections.css">
@@ -65,16 +65,45 @@
   </div>
 </section>
 <section id="integration" aria-labelledby="integration-title">
-  <small data-zh="系统对接　/　试点方案" data-en="System integration　/　Pilot plan">系统对接　/　试点方案</small>
-  <h2 id="integration-title" data-zh="一张订单，能不能只录一次？" data-en="Can we enter each order just once?">一张订单，能不能只录一次？</h2>
-  <p data-zh="如果销售、仓库和财务各有一张表，先从销售确认订单到仓库备货这一步开始。保留原有系统，先核实能读写哪些数据，再决定如何对接。" data-en="If sales, warehouse and finance each keep a spreadsheet, start with the handoff from sales to the warehouse. Check what each system can read and write before deciding how to connect them.">如果销售、仓库和财务各有一张表，先从销售确认订单到仓库备货这一步开始。保留原有系统，先核实能读写哪些数据，再决定如何对接。</p>
+  <div class="order-intro">
+    <div>
+      <small data-zh="系统对接　/　门店采购示例" data-en="System integration　/　Sample order">系统对接　/　门店采购示例</small>
+      <h2 id="integration-title" data-zh="一张订单，两套系统" data-en="One order. Two systems">一张订单，两套系统</h2>
+    </div>
+    <p data-zh="销售把扫码器从 4 台改成 6 台，仓库的备货单自动更新。消息重发，也只备一次货。" data-en="Sales changes the order from 4 scanners to 6. The warehouse gets one updated pick list, even if the system sends the change twice.">销售把扫码器从 4 台改成 6 台，仓库的备货单自动更新。消息重发，也只备一次货。</p>
+  </div>
+  <figure class="order-shot">
+    <div class="order-meta">
+      <span class="order-code"><span data-zh="S2 扫码器" data-en="S2 Scanner">S2 扫码器</span><span>#0612</span></span>
+      <button id="order-replay" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 .6 6M4 4v6h6"/></svg>
+        <span data-zh="重播" data-en="Replay">重播</span>
+      </button>
+    </div>
+    <div class="order-flow" aria-hidden="true">
+      <div class="order-side">
+        <div class="order-qty"><div><span>4</span><span>6</span></div><span data-zh="台" data-en="">台</span></div>
+        <span data-zh="销售订单" data-en="Sales order">销售订单</span>
+      </div>
+      <canvas></canvas>
+      <div class="order-side">
+        <div class="order-qty"><div><span>4</span><span>6</span></div><span data-zh="台" data-en="">台</span></div>
+        <span data-zh="仓库备货" data-en="Warehouse">仓库备货</span>
+      </div>
+    </div>
+    <figcaption aria-hidden="true">
+      <span data-zh="销售确认改为 6 台" data-en="Sales confirms 6 scanners">销售确认改为 6 台</span>
+      <span data-zh="未收到仓库确认，自动重发" data-en="No reply yet. Retrying the update">未收到仓库确认，自动重发</span>
+      <span data-zh="同步完成 · 1 张备货单" data-en="In sync. One pick list for 6 scanners">同步完成 · 1 张备货单</span>
+    </figcaption>
+  </figure>
   <ol>
-    <li><h3 data-zh="找到同一张订单" data-en="Match the order">找到同一张订单</h3>
-      <p data-zh="核对两边的订单号、商品编码和计量单位，约定数量、交期分别以哪边为准，谁可以改动。" data-en="Match order numbers, product codes and units. Agree on the source of quantities and delivery dates, and who can change them.">核对两边的订单号、商品编码和计量单位，约定数量、交期分别以哪边为准，谁可以改动。</p></li>
-    <li><h3 data-zh="把变更交到人手里" data-en="Handle changes">把变更交到人手里</h3>
-      <p data-zh="支持写入时，确认后的订单可同步到仓库。只读系统先做差异清单。数量临时变更、推送失败或重复收单时，提醒负责人核对。" data-en="Send confirmed orders directly where write access is available. For read-only systems, list differences for review. Flag late changes, failed updates and duplicates.">支持写入时，确认后的订单可同步到仓库。只读系统先做差异清单。数量临时变更、推送失败或重复收单时，提醒负责人核对。</p></li>
-    <li><h3 data-zh="对照试点前后" data-en="Check the results">对照试点前后</h3>
-      <p data-zh="选同类订单，对比每单手工录入次数、变更漏记数和备货等待时间。交付字段对照表、接口说明和异常处理流程。" data-en="Compare manual entries, missed changes and time to picking for similar orders. Hand over the field mapping, interface notes and exception procedures.">选同类订单，对比每单手工录入次数、变更漏记数和备货等待时间。交付字段对照表、接口说明和异常处理流程。</p></li>
+    <li><h3 data-zh="沿用现有系统" data-en="Keep your tools">沿用现有系统</h3>
+      <p data-zh="我们先核对两边的订单号、商品编码和单位。系统只支持读取时，先列出差异，交给同事核对。" data-en="We match order numbers, product codes and units. If a system is read-only, we flag differences for your team to check.">我们先核对两边的订单号、商品编码和单位。系统只支持读取时，先列出差异，交给同事核对。</p></li>
+    <li><h3 data-zh="改动有记录" data-en="Track changes">改动有记录</h3>
+      <p data-zh="销售确认后再同步，仓库能看到谁改了数量。订单没传到，系统会提醒负责人跟进。" data-en="Changes go through after sales confirms them. Warehouse staff can see who made each edit. Failed updates go to the person responsible.">销售确认后再同步，仓库能看到谁改了数量。订单没传到，系统会提醒负责人跟进。</p></li>
+    <li><h3 data-zh="用一批订单试跑" data-en="Test a batch">用一批订单试跑</h3>
+      <p data-zh="对比试点前后，每单少录了几次、漏掉几处变更、备货要等多久。" data-en="Compare repeat entries, missed changes and the time it takes to start picking before and after the pilot.">对比试点前后，每单少录了几次、漏掉几处变更、备货要等多久。</p></li>
   </ol>
   <a class="action" href="contact.html" data-zh="聊聊现有系统 ↗" data-en="Discuss your systems ↗">聊聊现有系统 ↗</a>
 </section>
@@ -102,6 +131,7 @@
     <details open><summary data-zh="历史订单有两个型号" data-en="Two models in the order history">历史订单有两个型号</summary><p data-zh="AI 提取数量和期望发货日，列出两笔历史订单，起草追问。销售确认客户需要哪款，再查价格和库存。" data-en="AI extracts the quantity and requested ship date, lists both orders and drafts a follow-up. Sales confirms the model with the customer before checking price and stock.">AI 提取数量和期望发货日，列出两笔历史订单，起草追问。销售确认客户需要哪款，再查价格和库存。</p></details>
     <details><summary data-zh="型号确认，库存只有 150 套" data-en="Model confirmed, only 150 sets available">型号确认，库存只有 150 套</summary><p data-zh="系统标出缺口 50 套。销售向仓库确认补货日期，再和客户商量是否分批发货。确认前，草稿里保留待定交期。" data-en="The system flags a shortfall of 50 sets. Sales checks the restock date and discusses a split shipment with the customer. The draft leaves the ship date open.">系统标出缺口 50 套。销售向仓库确认补货日期，再和客户商量是否分批发货。确认前，草稿里保留待定交期。</p></details>
     <details><summary data-zh="库存充足，价格和交期已核实" data-en="Stock, price and ship date confirmed">库存充足，价格和交期已核实</summary><p data-zh="AI 根据有效价目表起草报价，附上价格来源和库存记录。销售复核后发送，业务系统记录跟进人和回访时间。" data-en="AI drafts a quote linked to the current price list and inventory record. Sales reviews and sends it. The system records who will follow up and when.">AI 根据有效价目表起草报价，附上价格来源和库存记录。销售复核后发送，业务系统记录跟进人和回访时间。</p></details>
+    <a href="labs.html#quote" data-zh="用门店询价试做报价 ↗" data-en="Try a store quote ↗">用门店询价试做报价 ↗</a>
     <p data-zh="试点时，选一组脱敏询价，对比整理每份报价所需的时间、漏填项和人工改动次数。" data-en="For a pilot, compare preparation time, missing details and manual corrections using the same anonymized inquiries.">试点时，选一组脱敏询价，对比整理每份报价所需的时间、漏填项和人工改动次数。</p>
     <a href="solutions.html" data-zh="探索企业 AI 解决方案 ↗" data-en="Explore AI solutions ↗">探索企业 AI 解决方案 ↗</a>
   </div>
@@ -109,7 +139,7 @@
   <a href="spaces.html"><strong data-zh="智慧空间" data-en="Smart spaces">智慧空间</strong><span data-zh="把店铺目录、楼层地图和车位信息接到同一套系统。顾客在导视屏选好目的地，用手机地图或 AR 继续找路。" data-en="Connect tenant directories, floor maps and parking records. Visitors can take a route from a kiosk to a mobile map or AR view.">把店铺目录、楼层地图和车位信息接到同一套系统。顾客在导视屏选好目的地，用手机地图或 AR 继续找路。</span><em aria-hidden="true">↗</em></a>
   <a href="projects.html?project=coffee"><strong data-zh="门店预点单" data-en="Order ahead">门店预点单</strong><span data-zh="早高峰，顾客最关心还要等多久。下单前先显示预计取餐时间，选好饮品后再生成取餐单。" data-en="During the morning rush, show the wait for each drink before customers order. Keep the pickup number and wait time together on the ticket.">早高峰，顾客最关心还要等多久。下单前先显示预计取餐时间，选好饮品后再生成取餐单。</span><em aria-hidden="true">↗</em></a>
   <a href="#planner"><strong data-zh="团队排期" data-en="Team scheduling">团队排期</strong><span data-zh="评审多一轮，还能按时发布吗？把设计、评审和发布排在同一张日历上，改动计划就能看到新的交付日期。" data-en="Can you fit in another review? Put design, reviews and release on one calendar so the team sees how a change affects the delivery date.">评审多一轮，还能按时发布吗？把设计、评审和发布排在同一张日历上，改动计划就能看到新的交付日期。</span><em aria-hidden="true">↑</em></a>
-  <a href="labs.html"><strong data-zh="AI 辅助客服" data-en="AI for support">AI 辅助客服</strong><span data-zh="遇到退货咨询，助手先查签收记录和退货条款，再起草回复。资料有冲突时，交给客服核实。" data-en="For a return, check the delivery record and policy before drafting a reply. Flag conflicting information for a support agent to review.">遇到退货咨询，助手先查签收记录和退货条款，再起草回复。资料有冲突时，交给客服核实。</span><em aria-hidden="true">↗</em></a>
+  <a href="labs.html#demo"><strong data-zh="AI 辅助客服" data-en="AI for support">AI 辅助客服</strong><span data-zh="遇到退货咨询，助手先查签收记录和退货条款，再起草回复。资料有冲突时，交给客服核实。" data-en="For a return, check the delivery record and policy before drafting a reply. Flag conflicting information for a support agent to review.">遇到退货咨询，助手先查签收记录和退货条款，再起草回复。资料有冲突时，交给客服核实。</span><em aria-hidden="true">↗</em></a>
 </section>
 <section class="cases"><h2 data-zh="体验两个原型" data-en="Explore the prototypes">体验两个原型</h2>
   <div>
@@ -131,7 +161,7 @@ if(document.documentElement.lang==='en'){
 }
 </script>
 <script src="footer.js?v=9"></script>
-<script src="navigation.js"></script>
-<script type="module" src="software.js?v=11"></script>
+<script src="navigation.js?v=2"></script>
+<script type="module" src="software.js?v=12"></script>
 </body>
 </html>

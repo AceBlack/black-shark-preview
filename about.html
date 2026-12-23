@@ -35,10 +35,11 @@
 <link rel="modulepreload" href="orbit.js">
 <link rel="preload" href="vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="hero.css">
-<link rel="stylesheet" href="about.css?v=15">
+<link rel="stylesheet" href="about.css?v=16">
+<link rel="stylesheet" href="history.css">
 <link rel="stylesheet" href="work.css?v=10">
 <link rel="stylesheet" href="guide.css">
-<link rel="stylesheet" href="navigation.css?v=14">
+<link rel="stylesheet" href="navigation.css?v=15">
 <link rel="stylesheet" href="showreel.css">
 <script src="route.js"></script>
 <link rel="stylesheet" href="footer.css?v=9">
@@ -62,14 +63,17 @@
 <canvas aria-hidden="true"></canvas>
 <div class="crosses" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
 <h1 aria-label="Black Shark">BLACK SHARK</h1>
-<a class="explore" href="#intro" data-zh="向下探索 ↓" data-en="Scroll to explore ↓">向下探索 ↓</a>
+<div class="voyage-links">
+  <a class="see-history" href="#history"><span>2019</span><span data-zh="发展历程" data-en="Our story">发展历程</span> ↘</a>
+  <a class="explore" href="#intro" data-zh="向下探索 ↓" data-en="Scroll to explore ↓">向下探索 ↓</a>
+</div>
 <div id="identity">
 <p data-zh="我们是<br>黑鲨智能科技<br><em>成立于 2019 年</em>" data-en="We are&lt;br&gt;Black Shark&lt;br&gt;&lt;em&gt;Since 2019&lt;/em&gt;">我们是<br>黑鲨智能科技<br><em>成立于 2019 年</em></p>
 <p data-zh="为中小企业与传统行业<br>开发定制软件与 AI 应用" data-en="Building software&lt;br&gt;and AI tools">为中小企业与传统行业<br>开发定制软件与 AI 应用</p>
 </div>
 <div id="story">
-<p><span data-zh="在黑鲨，" data-en="&lt;em&gt;At Black Shark,&lt;/em&gt;">在黑鲨，</span> <span data-zh="软件工程师、产品设计师" data-en="software engineers, designers">软件工程师、产品设计师</span> <span data-zh="和 AI 工程师一起工作。" data-en="and AI engineers">和 AI 工程师一起工作。</span></p>
-<p><span data-zh="我们和中小企业的一线团队" data-en="work with your team">我们和中小企业的一线团队</span> <span data-zh="一起做产品，从第一版原型" data-en="at every step, from">一起做产品，从第一版原型</span> <span data-zh="到上线后的每次改进。" data-en="prototype to launch and beyond.">到上线后的每次改进。</span></p>
+<p><span data-zh="黑鲨的核心团队" data-en="&lt;em&gt;Our core team&lt;/em&gt;">黑鲨的核心团队</span> <span data-zh="有一个共同的起点，" data-en="shares a background">有一个共同的起点，</span> <span data-zh="就是技术研发。" data-en="in engineering.">就是技术研发。</span></p>
+<p><span data-zh="我们和中小企业的一线团队" data-en="We work with you">我们和中小企业的一线团队</span> <span data-zh="一起做产品，从第一版原型" data-en="at every step, from">一起做产品，从第一版原型</span> <span data-zh="到上线后的每次改进。" data-en="prototype to launch and beyond.">到上线后的每次改进。</span></p>
 </div>
 <section class="crew" aria-labelledby="crew-title" inert>
 <div class="portrait-fallback" aria-hidden="true"></div>
@@ -92,16 +96,90 @@
 <div id="transition"></div>
 <div id="team"></div>
 </section>
+<section id="history" aria-labelledby="history-title">
+  <div class="history-stage">
+    <div class="history-visual" aria-hidden="true">
+      <canvas></canvas>
+    </div>
+    <div class="history-top">
+      <h2 id="history-title" data-zh="发展历程" data-en="Our story">发展历程</h2>
+      <span class="history-period" data-zh="2019 — 至今" data-en="2019 — Today">2019 — 至今</span>
+      <span class="history-note" hidden data-zh="提案 · 中间四个年份待核实" data-en="Draft · Four dates to verify">提案 · 中间四个年份待核实</span>
+    </div>
+    <div class="history-stories" aria-live="polite" aria-atomic="true">
+      <article id="milestone-1">
+        <div class="history-mark" aria-hidden="true">2019</div>
+        <h3 data-zh="一群写代码的人，创办了黑鲨。" data-en="Engineers from the start.">一群写代码的人，创办了黑鲨。</h3>
+        <p data-zh="2019 年，河南黑鲨智能科技有限公司成立。核心成员都从技术研发做起。接手项目时，我们喜欢请每天用系统的人带路，走一遍最费劲的流程。" data-en="Black Shark was founded in 2019. Everyone on our core team comes from engineering. We start by sitting with the people doing the work and watching the step that takes the most effort.">2019 年，河南黑鲨智能科技有限公司成立。核心成员都从技术研发做起。接手项目时，我们喜欢请每天用系统的人带路，走一遍最费劲的流程。</p>
+        <a href="#team"><span data-zh="认识研发团队" data-en="Meet the team">认识研发团队</span> <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="milestone-2" hidden>
+        <div class="history-mark" aria-hidden="true">API</div>
+        <h3 data-zh="从定制软件做起。" data-en="Our roots in custom software.">从定制软件做起。</h3>
+        <p data-zh="销售录完一张订单，仓库为什么还得再填一次？顺着这张单，我们把销售和库存系统接起来，让两个岗位用上同一份数据。" data-en="Why should warehouse staff retype an order that sales just entered? We follow that order through both teams and connect their software so they work from the same data.">销售录完一张订单，仓库为什么还得再填一次？顺着这张单，我们把销售和库存系统接起来，让两个岗位用上同一份数据。</p>
+        <a href="software.html#integration"><span data-zh="看订单如何同步" data-en="See the order flow">看订单如何同步</span> <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="milestone-3" hidden>
+        <div class="history-mark" aria-hidden="true">A18</div>
+        <h3 data-zh="从屏幕走到停车场。" data-en="From screens to parking bays.">从屏幕走到停车场。</h3>
+        <p data-zh="为了减少车辆在出口排队缴费的时间，我们研发了单车位道闸，让司机在车位上就能结算。业主也可以把闲置时段拿出来共享。" data-en="When everyone leaves at once, paying at the exit holds up the queue. Our individual barriers let drivers settle at their own bays. Owners can also make unused hours available to others.">为了减少车辆在出口排队缴费的时间，我们研发了单车位道闸，让司机在车位上就能结算。业主也可以把闲置时段拿出来共享。</p>
+        <a href="projects.html?project=bay-barrier"><span data-zh="看道闸研发复盘" data-en="Explore the barrier design">看道闸研发复盘</span> <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="milestone-4" hidden>
+        <div class="history-mark" aria-hidden="true">AR</div>
+        <h3 data-zh="从一个车位，到整座商场。" data-en="From a bay to a whole building.">从一个车位，到整座商场。</h3>
+        <p data-zh="在商业综合体里，最容易迷路的地方往往是换层的那一刻。我们让导视屏、手机地图和 AR 实景导航共用一条路线，把下一步指到眼前的路口。" data-en="Changing floors can break a journey. We connect digital directories, mobile maps and AR so visitors can pick up the same route as they step out of a lift.">在商业综合体里，最容易迷路的地方往往是换层的那一刻。我们让导视屏、手机地图和 AR 实景导航共用一条路线，把下一步指到眼前的路口。</p>
+        <a href="spaces.html#ar"><span data-zh="体验实景导视" data-en="Explore AR wayfinding">体验实景导视</span> <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="milestone-5" hidden>
+        <div class="history-mark" aria-hidden="true">AI</div>
+        <h3 data-zh="让 AI 学会查证。" data-en="Teaching AI to cite its sources.">让 AI 学会查证。</h3>
+        <p data-zh="懂业务的人知道该查哪份文件。我们把这种经验写进 AI 工作流，让助手先找有效条款，再起草答复。两份规定有冲突时，留给人来判断。" data-en="An experienced colleague knows which policy to check. We build that judgement into AI workflows. The assistant cites a current source and drafts a reply. When sources conflict, a person decides.">懂业务的人知道该查哪份文件。我们把这种经验写进 AI 工作流，让助手先找有效条款，再起草答复。两份规定有冲突时，留给人来判断。</p>
+        <a href="labs.html#demo"><span data-zh="试用 AI 助手" data-en="Try the AI assistant">试用 AI 助手</span> <span aria-hidden="true">↗</span></a>
+      </article>
+      <article id="milestone-6" hidden>
+        <div class="history-mark" aria-hidden="true">NOW</div>
+        <h3 data-zh="把软硬件放在一起验收。" data-en="Testing the whole system.">把软硬件放在一起验收。</h3>
+        <p data-zh="今天，我们把定制软件、AI 和现场设备放在一起交付。网络断了、付款通知发了两次，现场还能正常运转吗？这是工程师在验收时关心的问题。" data-en="Today we bring software, AI and on-site equipment together. At handover our engineers still ask what happens if the connection drops or a message arrives twice. Can the team carry on?">今天，我们把定制软件、AI 和现场设备放在一起交付。网络断了、付款通知发了两次，现场还能正常运转吗？这是工程师在验收时关心的问题。</p>
+        <a href="labs.html#signal"><span data-zh="打开断网实验" data-en="Run the outage test">打开断网实验</span> <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <div class="history-controls">
+      <div class="history-scale" role="group" aria-labelledby="history-title">
+        <button type="button" aria-controls="milestone-1" aria-pressed="true"><span class="history-index">01</span><span data-zh="起点" data-en="Origins">起点</span></button>
+        <button type="button" aria-controls="milestone-2" aria-pressed="false"><span class="history-index">02</span><span data-zh="软件" data-en="Software">软件</span></button>
+        <button type="button" aria-controls="milestone-3" aria-pressed="false"><span class="history-index">03</span><span data-zh="停车" data-en="Parking">停车</span></button>
+        <button type="button" aria-controls="milestone-4" aria-pressed="false"><span class="history-index">04</span><span data-zh="导视" data-en="Wayfinding">导视</span></button>
+        <button type="button" aria-controls="milestone-5" aria-pressed="false"><span class="history-index">05</span><span data-zh="智能" data-en="AI">智能</span></button>
+        <button type="button" aria-controls="milestone-6" aria-pressed="false"><span class="history-index">06</span><span data-zh="今天" data-en="Today">今天</span></button>
+      </div>
+      <div class="history-arrows">
+        <button type="button" aria-label="Previous chapter">←</button>
+        <button type="button" aria-label="Next chapter">→</button>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="practice">
 <div class="studio-profile">
   <div class="profile-film"><small data-zh="黑鲨智能科技　/　公司介绍" data-en="Black Shark　/　Our company">黑鲨智能科技　/　公司介绍</small>
    <button type="button" id="film" class="play-film" aria-controls="showreel" aria-haspopup="dialog">
     <span data-zh="企业短片" data-en="Company film">企业短片</span><time datetime="PT40S">00:40</time>
    </button>
+   <div class="profile-files">
+    <a data-profile="pdf" href="media/Black-Shark-Profile-zh.pdf" rel="nofollow" download>
+     <span data-zh="下载公司介绍" data-en="Company profile">下载公司介绍</span><span class="profile-filetype">PDF</span>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 15v5h16v-5"/></svg>
+    </a>
+    <a data-profile="jpg" href="media/Black-Shark-Profile-zh.jpg" target="_blank" rel="noopener nofollow">
+     <span data-zh="打开转发长图" data-en="View share image">打开转发长图</span><span class="profile-filetype">JPG</span>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    </a>
+   </div>
   </div>
   <div>
-   <h2 data-zh="我们从一线团队的工作开始。" data-en="We start with the people doing the work.">我们从一线团队的工作开始。</h2>
-   <p data-zh="河南黑鲨智能科技有限公司成立于 2019 年，团队以软件开发为核心。我们为中小企业定制业务系统，把 AI 用在报价、查资料、处理售后等日常工作中。" data-en="Founded in 2019, Henan Black Shark Intelligent Technology Co., Ltd. is a team built around software engineering. We develop custom systems for small and midsize businesses and use AI to help staff prepare quotes, find information and handle support requests.">河南黑鲨智能科技有限公司成立于 2019 年，团队以软件开发为核心。我们为中小企业定制业务系统，把 AI 用在报价、查资料、处理售后等日常工作中。</p>
+   <h2 data-zh="做研发的人，也要懂业务。" data-en="Good engineering starts with the work.">做研发的人，也要懂业务。</h2>
+   <p data-zh="河南黑鲨智能科技有限公司成立于 2019 年，核心团队成员均有技术研发背景。我们为中小企业定制业务系统，把 AI 用在报价、查资料、处理售后等日常工作中。" data-en="Founded in 2019, Henan Black Shark Intelligent Technology Co., Ltd. was built by a team of engineers. We develop custom systems for small and midsize businesses and use AI to help staff prepare quotes, find information and handle support requests.">河南黑鲨智能科技有限公司成立于 2019 年，核心团队成员均有技术研发背景。我们为中小企业定制业务系统，把 AI 用在报价、查资料、处理售后等日常工作中。</p>
    <p data-zh="传统企业升级，往往可以从一张表开始。比如销售接到询价，我们让系统从历史订单里找出相似规格，标出价格依据，由业务员核对后再发给客户。" data-en="For a traditional business, change can start with a single spreadsheet. When a sales enquiry arrives, for example, software can find comparable orders and show how a price was calculated. The salesperson reviews the quote before it goes out.">传统企业升级，往往可以从一张表开始。比如销售接到询价，我们让系统从历史订单里找出相似规格，标出价格依据，由业务员核对后再发给客户。</p>
    <p data-zh="在商业综合体，我们把软件延伸到现场。从单车位道闸、导视屏到停车运营平台与 AR 实景导航，黑鲨负责硬件、软件和现场联调。" data-en="In commercial complexes, we deliver and commission the hardware and software together, from individual parking barriers and digital directories to parking operations software and AR navigation.">在商业综合体，我们把软件延伸到现场。从单车位道闸、导视屏到停车运营平台与 AR 实景导航，黑鲨负责硬件、软件和现场联调。</p>
    <a href="spaces.html#portfolio" data-zh="探索智慧空间方案 ↗" data-en="Explore smart spaces ↗">探索智慧空间方案 ↗</a><br>
@@ -183,7 +261,7 @@ if(document.documentElement.lang==='en'){
 }
 </script>
 <script src="footer.js?v=9"></script>
-<script src="navigation.js"></script>
-<script type="module" src="about.js"></script>
+<script src="navigation.js?v=2"></script>
+<script type="module" src="about.js?v=2"></script>
 </body>
 </html>

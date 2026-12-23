@@ -1,3 +1,5 @@
+import {quoteAssistant} from './quote.js?v=2'
+import {parkingExperiment} from './signal.js'
 import {chapterCue} from './chapters.js?v=2'
 import {initialChinese,setLanguage} from './language.js'
 import {pageControls} from './page-controls.js'
@@ -27,7 +29,7 @@ function render(){
  const [question,label,...variants]=scenarios[task]
  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===task))
  $('.workbench h3').textContent=tr(question)
- $('label').textContent=tr(label)
+ $('.workbench label').textContent=tr(label)
  $('#condition').replaceChildren(...variants.map((v,i)=>new Option(tr(v[0]),i,false,i===option)))
  const [,source,draft,action,result]=variants[option]
  $('#source').textContent=tr(source)
@@ -38,18 +40,22 @@ function render(){
 buttons.forEach((b,i)=>b.onclick=()=>{task=i;option=0;approved=false;render()})
 $('#condition').onchange=e=>{option=Number(e.target.value);approved=false;render()}
 $('#confirm').onclick=()=>{approved=!approved;render()}
+const updateSignal=parkingExperiment()
+const updateQuote=quoteAssistant()
 function language(value){
  zh=value
  setLanguage(zh)
+ updateSignal(zh)
+ updateQuote(zh)
  render()
  chapter=-1
  request()
 }
 const playing=pageControls(language)
 const chapters=[
- [['Understand','理解问题'],['Extract the order number and the requested change. Ask for anything missing.','从对话里提取订单号和改址要求。缺少的信息，先向客户问清楚。']],
- [['Find evidence','查找依据'],['Check the shipping status and retrieve the matching rule from your dispatch guide.','读取订单的发货状态，再从发货指南里查找对应的处理规则。']],
- [['Human review','人工确认'],['Show the draft alongside its sources. Your team decides whether to send it.','把建议回复和依据放在一起，客服确认后再决定是否发送。']]
+ [['Understand','理解问题'],['Identify each item and quantity in the inquiry. Ask about missing specifications.','从采购邮件里提取型号和数量。规格不全时，先向客户追问。']],
+ [['Find evidence','查找依据'],['Check effective dates and flag prices that disagree across documents.','核对价目表有效期，把同一型号下不同的价格标出来。']],
+ [['Human review','人工确认'],['Sales checks the source and quantity on each line before creating a draft.','销售逐条确认价格来源和采购数量，再生成报价草稿。']]
 ]
 const wave=$('.wave'),bars=[]
 for(let i=-26;i<=26;i++){

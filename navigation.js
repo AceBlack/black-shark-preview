@@ -2,6 +2,17 @@
 {
   const page=location.pathname.split('/').pop()||'index.html'
   const detail=page==='projects.html'&&new URLSearchParams(location.search).has('project')
+  // Only visitors from the product story get a shortcut back to their scenario.
+  const query=new URLSearchParams(location.search)
+  if((page==='labs.html'||page==='parking.html')&&query.get('from')==='bay-barrier'){
+    const slot=query.get('slot')
+    const back=document.querySelector('nav .talk')
+    back.href='projects.html?project=bay-barrier'+(['10','13','17'].includes(slot)?'&slot='+slot+'#booking':'')
+    back.classList.add('return-project')
+    back.dataset.zh='← 复盘'
+    back.textContent='← Story'
+    document.querySelector('nav').classList.add('from-project')
+  }
   const main=[
     ['index.html','Home','首页'],
     ['about.html','About us','关于我们'],
@@ -17,16 +28,20 @@
   const chapters=[
     ['index.html#challenges','Business needs','业务问题与方案'],
     ['index.html#ai','AI demos','AI 应用演示'],
+    ['labs.html#quote','Quote assistant','AI 报价助手'],
+    ['labs.html#signal','Outage test','断网实验'],
+    ['about.html#practice','Company profile','公司介绍'],
+    ['about.html#history','Our story','发展历程'],
     ['about.html#team','Team','团队介绍'],
     ['about.html#expertise','Expertise','技术优势'],
     ['services.html#process','Our process','合作流程'],
     ['services.html#faq','FAQ','常见问题']
   ]
-  function link([url,en,zh]){
+  function link([url,en,zh],index){
     const [file,hash]=url.split('#')
     const current=page===file
     const href=current&&!detail?'#'+(hash||''):url
-    return `<a href="${href}" ${current&&!hash?(detail?'aria-current="location"':'aria-current="page"'):''} data-zh="${zh}">${en}</a>`
+    return `<a href="${href}" style="--item:${index}" ${current&&!hash?(detail?'aria-current="location"':'aria-current="page"'):''} data-zh="${zh}">${en}</a>`
   }
   const menu=document.querySelector('#menu')
   menu.innerHTML=`<div class="destinations">${main.map(link).join('')}</div>
